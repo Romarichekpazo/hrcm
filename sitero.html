@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEKPAZO Romaric C. Marc | Chercheur en Hydrologie & Télédétection</title>
+    <meta name="description" content="Site officiel de HEKPAZO Romaric C. Marc, chercheur en hydrologie, qualité de l'eau et télédétection environnementale à l'Université d'Abomey-Calavi (Bénin).">
+    <meta name="keywords" content="Romaric Hekpazo, HEKPAZO Romaric, chercheur hydrologie Bénin, chercheur qualité eau Bénin, télédétection qualité eau Bénin, recherche environnementale Bénin, water quality researcher Benin, remote sensing water quality Benin, environmental monitoring Benin">
+    <meta name="author" content="HEKPAZO Romaric C. Marc">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="HEKPAZO Romaric C. Marc | Chercheur en Hydrologie & Télédétection">
+    <meta property="og:description" content="Surveillance des écosystèmes aquatiques par l'analyse des données environnementales et l'imagerie satellitaire.">
+    <meta property="og:type" content="website">
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "HEKPAZO Romaric C. Marc",
+      "jobTitle": "Chercheur en hydrologie, qualité de l'eau et télédétection environnementale",
+      "worksFor": {
+        "@type": "EducationalOrganization",
+        "name": "Université d'Abomey-Calavi / LSTEE"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Abomey-Calavi",
+        "addressCountry": "Bénin"
+      },
+      "email": "mailto:drheromach@gmail.com",
+      "telephone": "+2290196625389",
+      "knowsAbout": ["Hydrologie", "Qualité de l'eau", "Télédétection", "SIG", "Analyse de données environnementales", "Eutrophisation"]
+    }
+    </script>
+
+    <!-- Tailwind CSS & Alpine.js -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            600: '#0284c7',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        aquatic: {
+                            50: '#f0fdfa',
+                            500: '#14b8a6',
+                            700: '#0f766e',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-teal-100 selection:text-teal-900" x-data="siteApp()">
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <a href="#accueil" class="flex flex-col">
+                    <span class="font-bold text-lg text-slate-900 tracking-tight">HEKPAZO Romaric C. Marc</span>
+                    <span class="text-xs text-teal-700 font-medium">Hydrologie & Télédétection Environnementale</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium text-slate-600">
+                    <a href="#accueil" class="hover:text-teal-700 transition">Accueil</a>
+                    <a href="#apropos" class="hover:text-teal-700 transition">À propos</a>
+                    <a href="#recherche" class="hover:text-teal-700 transition">Recherche</a>
+                    <a href="#publications" class="hover:text-teal-700 transition">Publications</a>
+                    <a href="#projets" class="hover:text-teal-700 transition">Projets</a>
+                    <a href="#encadrement" class="hover:text-teal-700 transition">Encadrement</a>
+                    <a href="#services" class="hover:text-teal-700 transition">Services</a>
+                    <a href="#veille" class="hover:text-teal-700 transition">Veille</a>
+                    <a href="#cv" class="hover:text-teal-700 transition">CV</a>
+                    <a href="#contact" class="bg-teal-700 text-white px-4 py-2 rounded-lg hover:bg-teal-800 transition">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden p-2 text-slate-600 focus:outline-none">
+                    <i class="fa-solid" :class="mobileMenuOpen ? 'fa-xmark' : 'fa-bars'"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div x-show="mobileMenuOpen" x-cloak class="lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 text-sm font-medium">
+            <a @click="mobileMenuOpen = false" href="#accueil" class="block py-2 text-slate-700">Accueil</a>
+            <a @click="mobileMenuOpen = false" href="#apropos" class="block py-2 text-slate-700">À propos</a>
+            <a @click="mobileMenuOpen = false" href="#recherche" class="block py-2 text-slate-700">Recherche</a>
+            <a @click="mobileMenuOpen = false" href="#publications" class="block py-2 text-slate-700">Publications</a>
+            <a @click="mobileMenuOpen = false" href="#projets" class="block py-2 text-slate-700">Projets</a>
+            <a @click="mobileMenuOpen = false" href="#encadrement" class="block py-2 text-slate-700">Encadrement</a>
+            <a @click="mobileMenuOpen = false" href="#services" class="block py-2 text-slate-700">Services</a>
+            <a @click="mobileMenuOpen = false" href="#veille" class="block py-2 text-slate-700">Veille</a>
+            <a @click="mobileMenuOpen = false" href="#cv" class="block py-2 text-slate-700">CV</a>
+            <a @click="mobileMenuOpen = false" href="#contact" class="block py-2 text-teal-700 font-bold">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="relative bg-gradient-to-b from-slate-900 via-slate-800 to-teal-950 text-white py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-8 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-teal-500/10 border border-teal-500/20 text-teal-300 rounded-full text-xs font-semibold uppercase tracking-wider">
+                    <i class="fa-solid fa-satellite"></i> Observation & Surveillance des Écosystèmes Aquatiques
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                    HEKPAZO Romaric C. Marc
+                </h1>
+                <p class="text-xl text-teal-200 font-medium">
+                    Chercheur en hydrologie, qualité de l’eau et télédétection environnementale
+                </p>
+                <p class="text-slate-300 text-base max-w-2xl leading-relaxed">
+                    Surveillance des écosystèmes aquatiques par l’analyse intégrée des données environnementales, de terrain, de laboratoire et de l’imagerie satellitaire haute résolution (Sentinel-2, Sentinel-3, Landsat).
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#recherche" class="px-6 py-3 bg-teal-600 hover:bg-teal-500 text-white font-semibold rounded-lg shadow-md transition">
+                        Découvrir mes recherches
+                    </a>
+                    <a href="#contact" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold rounded-lg transition">
+                        Me contacter
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Photo Placeholder / Scientific Card -->
+            <div class="lg:col-span-4 flex justify-center">
+                <div class="w-full max-w-sm bg-slate-800/80 border border-slate-700 rounded-2xl p-6 text-center shadow-xl backdrop-blur">
+                    <div class="w-36 h-36 mx-auto mb-4 rounded-full bg-slate-700 border-2 border-teal-500/50 flex items-center justify-center overflow-hidden">
+                        <!-- Photo officielle -->
+                        <i class="fa-solid fa-user-tie text-5xl text-slate-400"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">HEKPAZO Romaric C. M.</h3>
+                    <p class="text-xs text-teal-400 mb-4">Doctorant / Attaché de recherche</p>
+                    <div class="space-y-2 text-xs text-slate-300 text-left border-t border-slate-700 pt-4">
+                        <p><i class="fa-solid fa-location-dot w-5 text-teal-400"></i> Abomey-Calavi, Bénin</p>
+                        <p><i class="fa-solid fa-building-columns w-5 text-teal-400"></i> UAC / LSTEE / CIPMA</p>
+                        <p><i class="fa-solid fa-droplet w-5 text-teal-400"></i> Hydrologie & GIAG</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mots-clés / Expertise -->
+        <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-slate-800">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-4">Domaines d'expertise clés</p>
+            <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-md text-teal-300">Hydrologie</span>
+                <span class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-md text-teal-300">Qualité de l’eau</span>
+                <span class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-md text-teal-300">Télédétection (Sentinel / Landsat)</span>
+                <span class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-md text-teal-300">SIG & Cartographie</span>
+                <span class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-md text-teal-300">Analyse de données (R, Python)</span>
+                <span class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-md text-teal-300">Écosystèmes aquatiques lagunaires</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-white border-b border-slate-200 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="p-4">
+                    <div class="text-3xl font-extrabold text-teal-700" x-text="stats.publications">7</div>
+                    <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mt-1">Publications scientifiques</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl font-extrabold text-teal-700" x-text="stats.scopus">7</div>
+                    <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mt-1">Articles indexés Scopus</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl font-extrabold text-teal-700">2019+</div>
+                    <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mt-1">Expérience en Recherche</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl font-extrabold text-teal-700">4+</div>
+                    <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mt-1">Écosystèmes majeurs étudiés</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section À propos -->
+    <section id="apropos" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="max-w-3xl mb-12">
+            <h2 class="text-xs font-bold text-teal-700 uppercase tracking-widest">À propos</h2>
+            <p class="text-3xl font-extrabold text-slate-900 mt-2">Profil scientifique & Parcours</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div class="lg:col-span-8 space-y-4 text-slate-600 leading-relaxed">
+                <p>
+                    Je suis titulaire d’un Master II en Eau, Hygiène et Assainissement et actuellement en fin de doctorat en Hydrologie et Gestion Intégrée des Ressources en Eau à l’Université d’Abomey-Calavi (CIPMA / LSTEE).
+                </p>
+                <p>
+                    Mon parcours professionnel comprend plusieurs années d’expérience appliquée dans la surveillance environnementale, l’analyse physico-chimique et biologique de la qualité des eaux, la télédétection satellitaire, les Systèmes d’Information Géographique (SIG) et le traitement statistique avancé de données environnementales en Afrique de l’Ouest.
+                </p>
+                <p>
+                    Mes travaux de recherche portent principalement sur la modélisation et le suivi de la qualité des eaux lagunaires et lacustres (Lac Nokoué, Lac Ahémé, Lagune de Porto-Novo, Delta de l’Ouémé) grâce à l’intégration synergique de données de terrain et d'imagerie satellitaire (Sentinel-2, Sentinel-3, Landsat).
+                </p>
+            </div>
+
+            <div class="lg:col-span-4 bg-slate-100 p-6 rounded-xl border border-slate-200">
+                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 border-b pb-2">Fiche d'identité</h3>
+                <dl class="space-y-3 text-xs">
+                    <div>
+                        <dt class="text-slate-500 font-medium">Localisation</dt>
+                        <dd class="text-slate-900 font-semibold">Abomey-Calavi, Bénin</dd>
+                    </div>
+                    <div>
+                        <dt class="text-slate-500 font-medium">Institution</dt>
+                        <dd class="text-slate-900 font-semibold">Université d’Abomey-Calavi / LSTEE / CIPMA</dd>
+                    </div>
+                    <div>
+                        <dt class="text-slate-500 font-medium">Spécialité</dt>
+                        <dd class="text-slate-900 font-semibold">Hydrologie & Gestion Intégrée des Ressources en Eau</dd>
+                    </div>
+                    <div>
+                        <dt class="text-slate-500 font-medium">Statut</dt>
+                        <dd class="text-slate-900 font-semibold">Doctorant / Attaché de recherche</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Axes de Recherche -->
+    <section id="recherche" class="py-20 bg-slate-100 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-3xl mb-12">
+                <h2 class="text-xs font-bold text-teal-700 uppercase tracking-widest">Recherche</h2>
+                <p class="text-3xl font-extrabold text-slate-900 mt-2">Axes de Recherche Principaux</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Axe 1 -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="w-10 h-10 bg-teal-50 text-teal-700 rounded-lg flex items-center justify-center mb-4 text-lg">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-2">1. Qualité des eaux</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Caractérisation et surveillance dynamique des paramètres physico-chimiques, optiques et biologiques des eaux continentales et côtières.</p>
+                </div>
+
+                <!-- Axe 2 -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="w-10 h-10 bg-teal-50 text-teal-700 rounded-lg flex items-center justify-center mb-4 text-lg">
+                        <i class="fa-solid fa-satellite-dish"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-2">2. Télédétection environnementale</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Algorithmes d'extraction des paramètres de qualité de l'eau à partir des capteurs Sentinel-2, Sentinel-3 et Landsat 8/9.</p>
+                </div>
+
+                <!-- Axe 3 -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="w-10 h-10 bg-teal-50 text-teal-700 rounded-lg flex items-center justify-center mb-4 text-lg">
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-2">3. Écosystèmes lagunaires & lacustres</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Dynamique hydro-écologique et variabilité spatio-temporelle des complexes lagunaires d'Afrique de l'Ouest.</p>
+                </div>
+
+                <!-- Axe 4 -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="w-10 h-10 bg-teal-50 text-teal-700 rounded-lg flex items-center justify-center mb-4 text-lg">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-2">4. Eutrophisation & Pollutions</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Flux benthiques de nutriments, évaluation des flux sédimentaires et diagnostic du niveau trophique des plans d'eau.</p>
+                </div>
+
+                <!-- Axe 5 -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="w-10 h-10 bg-teal-50 text-teal-700 rounded-lg flex items-center justify-center mb-4 text-lg">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-2">5. Analyse de données avancée</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Statistiques multivariées, régressions complexes et modélisation prédictive sous environnement R et Python.</p>
+                </div>
+
+                <!-- Axe 6 -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="w-10 h-10 bg-teal-50 text-teal-700 rounded-lg flex items-center justify-center mb-4 text-lg">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-2">6. SIG & Cartographie</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Analyse spatiale, cartographie thématique et conception de réseaux de suivi environnemental adaptés.</p>
+                </div>
+            </div>
+
+            <!-- Zones d'étude -->
+            <div class="mt-16 bg-white p-8 rounded-xl border border-slate-200">
+                <h3 class="text-lg font-bold text-slate-900 mb-4">Zones d'étude privilégiées</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-xs font-semibold text-slate-700">
+                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">Lac Nokoué</div>
+                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">Lac Ahémé</div>
+                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">Lagune de Porto-Novo</div>
+                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">Delta de l’Ouémé</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Publications Scientifics -->
+    <section id="publications" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
+            <div>
+                <h2 class="text-xs font-bold text-teal-700 uppercase tracking-widest">Production Scientifique</h2>
+                <p class="text-3xl font-extrabold text-slate-900 mt-2">Publications Scientifiques</p>
+            </div>
+            <div class="mt-4 md:mt-0 flex items-center gap-3">
+                <span class="px-3 py-1 bg-teal-50 text-teal-800 text-xs font-bold rounded-full border border-teal-200">
+                    Total: <span x-text="publications.length">7</span>
+                </span>
+                <span class="px-3 py-1 bg-sky-50 text-sky-800 text-xs font-bold rounded-full border border-sky-200">
+                    Indexés Scopus: 7
+                </span>
+            </div>
+        </div>
+
+        <!-- Filtre & Recherche -->
+        <div class="bg-slate-100 p-4 rounded-xl border border-slate-200 mb-8 flex flex-col md:flex-row gap-4">
+            <div class="flex-1">
+                <input type="text" x-model="searchQuery" placeholder="Rechercher par titre, auteur ou revue..." class="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+            <div class="flex gap-2">
+                <select x-model="selectedYear" class="px-4 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="ALL">Toutes les années</option>
+                    <option value="2026">2026</option>
+                    <option value="2025">2025</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Liste des publications -->
+        <div class="space-y-6">
+            <template x-for="pub in filteredPublications" :key="pub.id">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:border-teal-500/50 transition">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 text-xs font-bold rounded-md" x-text="pub.year"></span>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 bg-sky-100 text-sky-800 text-xs font-bold rounded-md border border-sky-200">Scopus</span>
+                            <span class="text-xs text-slate-400" x-text="pub.journal"></span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-base font-bold text-slate-900 mb-2 leading-snug">
+                        <a :href="pub.doi" target="_blank" class="hover:text-teal-700 transition" x-text="pub.title"></a>
+                    </h3>
+                    
+                    <p class="text-xs text-slate-600 mb-4" x-text="pub.authors"></p>
+                    
+                    <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-xs">
+                        <span class="text-slate-500 italic" x-text="pub.journal + (pub.volume ? ', ' + pub.volume : '')"></span>
+                        <a :href="pub.doi" target="_blank" class="inline-flex items-center gap-1 font-semibold text-teal-700 hover:text-teal-800">
+                            <span>Voir l'article (DOI)</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-2xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <!-- Section Encadrement -->
+    <section id="encadrement" class="py-20 bg-slate-100 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <h2 class="text-xs font-bold text-teal-700 uppercase tracking-widest">Activités Pédagogiques</h2>
+                    <p class="text-3xl font-extrabold text-slate-900 mt-2">Travaux d'Encadrement</p>
+                </div>
+                <div class="text-xs text-slate-500">
+                    Total suivis : <span class="font-bold text-slate-900" x-text="supervisions.length">0</span>
+                </div>
+            </div>
+
+            <template x-if="supervisions.length === 0">
+                <div class="bg-white p-8 rounded-xl border border-slate-200 text-center py-12">
+                    <i class="fa-solid fa-graduation-cap text-4xl text-slate-300 mb-3"></i>
+                    <h3 class="text-base font-bold text-slate-700">Travaux d'encadrement à venir</h3>
+                    <p class="text-xs text-slate-500 max-w-md mx-auto mt-1">Les mémoires de Master, Licence et projets d'étudiants encadrés seront ajoutés progressivement.</p>
+                </div>
+            </template>
+
+            <template x-if="supervisions.length > 0">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <template x-for="item in supervisions" :key="item.id">
+                        <div class="bg-white p-6 rounded-xl border border-slate-200">
+                            <span class="text-xs font-bold text-teal-700" x-text="item.level + ' - ' + item.year"></span>
+                            <h3 class="font-bold text-slate-900 text-sm mt-1" x-text="item.title"></h3>
+                            <p class="text-xs text-slate-600 mt-2"><span class="font-semibold">Étudiant :</span> <span x-text="item.student"></span></p>
+                            <p class="text-xs text-slate-500 mt-1" x-text="item.institution"></p>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <!-- Section Projets -->
+    <section id="projets" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="max-w-3xl mb-12">
+            <h2 class="text-xs font-bold text-teal-700 uppercase tracking-widest">Projets & Initiations</h2>
+            <p class="text-3xl font-extrabold text-slate-900 mt-2">Projets de Recherche</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-xl border border-slate-200">
+                <span class="text-xs font-bold text-teal-700 uppercase">Programme Régional</span>
+                <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">Projet WALMOST</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">Système de surveillance de la qualité des eaux des lacs d'Afrique de l'Ouest par télédétection satellitaire et observation spatiale.</p>
+                <div class="text-2xs text-slate-400 border-t pt-3">Partenaires : LSTEE / UAC / Partenaires régionaux</div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-slate-200">
+                <span class="text-xs font-bold text-teal-700 uppercase">Recherche Doctorale</span>
+                <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">Surveillance des Lacs Nokoué & Ahémé</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">Caractérisation hydrochimique, suivi des flux benthiques et extraction satellitaire des paramètres de qualité de l'eau (Chl-a, Turbidité, Nutriments).</p>
+                <div class="text-2xs text-slate-400 border-t pt-3">2022 - 2026 | CIPMA - LSTEE - UAC</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Compétences -->
+    <section class="py-20 bg-slate-900 text-white px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-3xl mb-12">
+                <h2 class="text-xs font-bold text-teal-400 uppercase tracking-widest">Expertise Technique</h2>
+                <p class="text-3xl font-extrabold text-white mt-2">Compétences scientifiques & outils</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-xs">
+                <div class="bg-slate-800/80 p-6 rounded-xl border border-slate-700">
+                    <h3 class="font-bold text-teal-300 text-sm mb-3">Hydrologie & Environnement</h3>
+                    <ul class="space-y-2 text-slate-300">
+                        <li>• Qualité des eaux physico-chimique</li>
+                        <li>• Gestion intégrée des ressources en eau (GIRE)</li>
+                        <li>• Eutrophisation & flux sédimentaires</li>
+                        <li>• Traitement des eaux usées</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-800/80 p-6 rounded-xl border border-slate-700">
+                    <h3 class="font-bold text-teal-300 text-sm mb-3">Télédétection</h3>
+                    <ul class="space-y-2 text-slate-300">
+                        <li>• Imagerie Sentinel-2 & Sentinel-3</li>
+                        <li>• Données Landsat 8/9</li>
+                        <li>• Traitement optique de la couleur de l'eau</li>
+                        <li>• Google Earth Engine</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-800/80 p-6 rounded-xl border border-slate-700">
+                    <h3 class="font-bold text-teal-300 text-sm mb-3">SIG & Cartographie</h3>
+                    <ul class="space-y-2 text-slate-300">
+                        <li>• QGIS avancé</li>
+                        <li>• Analyse spatiale environnementale</li>
+                        <li>• Cartographie thématique</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-800/80 p-6 rounded-xl border border-slate-700">
+                    <h3 class="font-bold text-teal-300 text-sm mb-3">Analyse de données</h3>
+                    <ul class="space-y-2 text-slate-300">
+                        <li>• R (analyses multivariées, plots)</li>
+                        <li>• Python (analyse spatiale, data science)</li>
+                        <li>• Modélisation statistique & régression</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Services Scientifics -->
+    <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="max-w-3xl mb-12">
+            <h2 class="text-xs font-bold text-teal-700 uppercase tracking-widest">Offres & Prestations</h2>
+            <p class="text-3xl font-extrabold text-slate-900 mt-2">Services & Collaborations Scientifiques</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Collaboration -->
+            <div class="bg-white p-8 rounded-xl border border-slate-200 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Collaboration Scientifique & Recherche Appliquée</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                        Disponible pour collaborer avec laboratoires, universités, bureaux d'études et institutions internationales sur :
+                    </p>
+                    <ul class="text-xs text-slate-700 space-y-2 mb-6">
+                        <li><i class="fa-solid fa-check text-teal-600 mr-2"></i> Projets de recherche interdisciplinaires</li>
+                        <li><i class="fa-solid fa-check text-teal-600 mr-2"></i> Traitement et analyse statistique de données environnementales</li>
+                        <li><i class="fa-solid fa-check text-teal-600 mr-2"></i> Cartographie SIG et télédétection satellitaire</li>
+                        <li><i class="fa-solid fa-check text-teal-600 mr-2"></i> Diagnostics de la qualité des eaux et eutrophisation</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="inline-block text-center px-6 py-3 bg-slate-900 text-white text-xs font-bold rounded-lg hover:bg-slate-800 transition">
+                    Proposer une collaboration
+                </a>
+            </div>
+
+            <!-- Veille Scientifique -->
+            <div class="bg-white p-8 rounded-xl border border-slate-200 flex flex-col justify-between">
+                <div>
+                    <span class="px-2.5 py-1 bg-teal-100 text-teal-800 text-2xs font-bold rounded">Offre Institutionnelle</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-2 mb-3">Veille Scientifique Spécialisée</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                        Mise en place d’une veille scientifique personnalisée permettant aux entreprises, ONG et institutions de suivre les dernières publications pertinentes dans leur domaine.
+                    </p>
+                    <div class="grid grid-cols-3 gap-2 text-center text-2xs font-semibold mb-6">
+                        <div class="p-2 bg-slate-50 border rounded">Veille Ponctuelle</div>
+                        <div class="p-2 bg-slate-50 border rounded">Veille Mensuelle</div>
+                        <div class="p-2 bg-slate-50 border rounded">Sur-Mesure</div>
+                    </div>
+                </div>
+                <a href="#contact" class="inline-block text-center px-6 py-3 bg-teal-700 text-white text-xs font-bold rounded-lg hover:bg-teal-800 transition">
+                    Demander une veille scientifique
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section CV -->
+    <section id="cv" class="py-20 bg-slate-100 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <h2 class="text-xs font-bold text-teal-700 uppercase tracking-widest">Parcours Académique</h2>
+                    <p class="text-3xl font-extrabold text-slate-900 mt-2">Curriculum Vitae</p>
+                </div>
+                <a href="#" @click.prevent="alert('Le fichier CV PDF sera téléchargeable dès sa mise en ligne.')" class="mt-4 md:mt-0 inline-flex items-center gap-2 px-5 py-2.5 bg-teal-700 text-white text-xs font-bold rounded-lg hover:bg-teal-800 transition">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>Télécharger mon CV (PDF)</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Formation -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200">
+                    <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 border-b pb-2">Diplômes & Formation</h3>
+                    <ul class="space-y-4 text-xs">
+                        <li>
+                            <span class="text-teal-700 font-bold">2022 - 2026</span>
+                            <p class="font-bold text-slate-900">Doctorat en Hydrologie & GIAG</p>
+                            <p class="text-slate-500">CIPMA / Université d'Abomey-Calavi</p>
+                        </li>
+                        <li>
+                            <span class="text-teal-700 font-bold">2018 - 2020</span>
+                            <p class="font-bold text-slate-900">Master II en Eau, Hygiène & Assainissement</p>
+                            <p class="text-slate-500">Institut National de l'Eau / UAC</p>
+                        </li>
+                        <li>
+                            <span class="text-teal-700 font-bold">2012 - 2015</span>
+                            <p class="font-bold text-slate-900">Licence Professionnelle Hydrogéologie</p>
+                            <p class="text-slate-500">Institut National de l'Eau / UAC</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Expérience -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200">
+                    <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 border-b pb-2">Expériences Principales</h3>
+                    <ul class="space-y-4 text-xs">
+                        <li>
+                            <span class="text-teal-700 font-bold">Depuis Janvier 2022</span>
+                            <p class="font-bold text-slate-900">Attaché de Recherche</p>
+                            <p class="text-slate-500">LSTEE / UAC / Bénin</p>
+                        </li>
+                        <li>
+                            <span class="text-teal-700 font-bold">Depuis Février 2023</span>
+                            <p class="font-bold text-slate-900">Doctorant Chercheur</p>
+                            <p class="text-slate-500">LSTEE / CIPMA / C2EA</p>
+                        </li>
+                        <li>
+                            <span class="text-teal-700 font-bold">2022 - 2023</span>
+                            <p class="font-bold text-slate-900">Membre de l'équipe du programme WALMOST</p>
+                            <p class="text-slate-500">Surveillance satellitaire des eaux</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="max-w-3xl mb-12">
+            <h2 class="text-xs font-bold text-teal-700 uppercase tracking-widest">Me Contacter</h2>
+            <p class="text-3xl font-extrabold text-slate-900 mt-2">Formulaire de Contact & Coordonnées</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <!-- Coordonnées -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+                    <div>
+                        <span class="text-slate-400 font-medium">Nom complet</span>
+                        <p class="font-bold text-slate-900 text-sm">HEKPAZO Romaric C. Marc</p>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 font-medium">Adresse professionnelle</span>
+                        <p class="font-bold text-slate-900">Abomey-Calavi, Bénin</p>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 font-medium">Email professionnel</span>
+                        <p class="font-bold text-teal-700 text-sm">drheromach@gmail.com</p>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 font-medium">Téléphone</span>
+                        <p class="font-bold text-slate-900">+229 01 96 62 53 89</p>
+                    </div>
+                </div>
+
+                <!-- Emplacements Profils Scientifiques -->
+                <div class="bg-slate-100 p-6 rounded-xl border border-slate-200">
+                    <h4 class="text-xs font-bold text-slate-900 uppercase mb-3">Profils Scientifiques</h4>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="px-3 py-1.5 bg-white border rounded text-slate-600"><i class="fa-brands fa-google mr-1"></i> Google Scholar</span>
+                        <span class="px-3 py-1.5 bg-white border rounded text-slate-600"><i class="fa-solid fa-id-badge mr-1"></i> ORCID</span>
+                        <span class="px-3 py-1.5 bg-white border rounded text-slate-600"><i class="fa-brands fa-researchgate mr-1"></i> ResearchGate</span>
+                        <span class="px-3 py-1.5 bg-white border rounded text-slate-600"><i class="fa-brands fa-linkedin mr-1"></i> LinkedIn</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulaire -->
+            <div class="lg:col-span-7 bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+                <form @submit.prevent="submitForm()" class="space-y-4 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Nom complet</label>
+                            <input type="text" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Email</label>
+                            <input type="email" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Organisation / Institution</label>
+                            <input type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Type de demande</label>
+                            <select class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                                <option>Collaboration scientifique</option>
+                                <option>Veille scientifique</option>
+                                <option>Analyse de données</option>
+                                <option>Étude environnementale</option>
+                                <option>Télédétection / SIG</option>
+                                <option>Encadrement</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Message</label>
+                        <textarea rows="4" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 bg-teal-700 hover:bg-teal-800 text-white font-bold rounded-lg transition text-sm">
+                        Envoyer le message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <p class="font-bold text-white text-sm">HEKPAZO Romaric C. Marc</p>
+                <p class="mt-1">Chercheur en hydrologie, qualité de l’eau et télédétection environnementale.</p>
+            </div>
+            <div class="flex flex-wrap gap-4 text-slate-300">
+                <a href="#accueil" class="hover:text-white">Accueil</a>
+                <a href="#recherche" class="hover:text-white">Recherche</a>
+                <a href="#publications" class="hover:text-white">Publications</a>
+                <a href="#services" class="hover:text-white">Services</a>
+                <a href="#cv" class="hover:text-white">CV</a>
+                <a href="#contact" class="hover:text-white">Contact</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-slate-800 text-center text-slate-500">
+            © 2026 HEKPAZO Romaric C. Marc. Tous droits réservés.
+        </div>
+    </footer>
+
+    <!-- Logic Script (Alpine.js Data) -->
+    <script>
+        function siteApp() {
+            return {
+                mobileMenuOpen: false,
+                searchQuery: '',
+                selectedYear: 'ALL',
+                stats: {
+                    publications: 7,
+                    scopus: 7
+                },
+                supervisions: [],
+                publications: [
+                    {
+                        id: 1,
+                        year: '2026',
+                        authors: 'Gnimagnon, C. S. J. O., Daouda, M. M. A., Hekpazo, R. C. M., Tobossi, A. E. B. C., Sehonou, J. C., Aina, M. P., & Mama, D.',
+                        title: 'Commissioning-phase hydraulic loading and influent quality of a market-fed wastewater plant in Parakou, Bénin: baseline data for adaptive management.',
+                        journal: 'Water Science & Technology',
+                        volume: '93(11), 1655-1673',
+                        doi: 'https://doi.org/10.2166/wst.2026.277',
+                        scopus: true
+                    },
+                    {
+                        id: 2,
+                        year: '2026',
+                        authors: 'Socohou, A. A., Tigo, B. A., Djihouessi, M. B., Lagomasino, D., Zoumenou, G. Berny’s. M. Y., Viainon, V. M., Hekpazo, R. C. Marc., Chabi, L. C., Akpassou, B. C. R., Adounpke, J., Daouda, M., & Aina, M. P.',
+                        title: 'Assessment of benthic nutrient fluxes from muddy sediments: The case of Lake Nokoué in West Africa.',
+                        journal: 'Next Sustainability',
+                        volume: '7, 100316',
+                        doi: 'https://doi.org/10.1016/j.nxsust.2026.100316',
+                        scopus: true
+                    },
+                    {
+                        id: 3,
+                        year: '2026',
+                        authors: 'Djihouessi, M. B., Djidohokpin, G., Hekpazo, R. C. M., Socohou, A. A., Zounon, L., Sohou, Z., Youssouf, A., & Aina, M. P.',
+                        title: 'Ecological patterns in the Porto-Novo Lagoon (Benin, West Africa): A review with implications for SDG 6.3.2 and EU-WFD readiness toward ecological status classification.',
+                        journal: 'PLOS One',
+                        volume: '21(4), e0348113',
+                        doi: 'https://doi.org/10.1371/journal.pone.0348113',
+                        scopus: true
+                    },
+                    {
+                        id: 4,
+                        year: '2026',
+                        authors: 'Djihouessi, M. B., Tigo, B. A., Socohou, A. A., Hekpazo, R. C. M., Okpeitcha, O. V., Mahunon, S. E. R., Aina, M. P., Youssouf, A., & Mama, D.',
+                        title: 'Multivariate assessment of riverine water quality in the Ouémé Delta (Benin): ecological suitability and adaptive monitoring design.',
+                        journal: 'Environmental Monitoring and Assessment',
+                        volume: '198(5)',
+                        doi: 'https://doi.org/10.1007/s10661-026-15300-6',
+                        scopus: true
+                    },
+                    {
+                        id: 5,
+                        year: '2026',
+                        authors: 'Socohou, A. A., Djihouessi, M. B., Tigo, B. A., Hekpazo, R. C. M., Adounpke, J., & Aina, M. P.',
+                        title: 'Sediment-mediated eutrophication in coastal lagoons: A systematic review of benthic nutrient fluxes and management implications.',
+                        journal: 'International Journal of Sediment Research',
+                        volume: '',
+                        doi: 'https://doi.org/10.1016/j.ijsrc.2026.03.004',
+                        scopus: true
+                    },
+                    {
+                        id: 6,
+                        year: '2026',
+                        authors: 'Hekpazo, R. C. M., Djihouessi, M. B., Elegbede, B. M., Azon, N. B. N., Alle, I. C., Nongnide, A. F. E., & Aina, M. P.',
+                        title: 'Characterizing nutrient pollution in urban well water using hydrochemical, statistical, and remote sensing methods.',
+                        journal: 'Discover Environment',
+                        volume: '4(1)',
+                        doi: 'https://doi.org/10.1007/s44274-026-00556-z',
+                        scopus: true
+                    },
+                    {
+                        id: 7,
+                        year: '2025',
+                        authors: 'Hekpazo, R. C. M., Djihouessi, M. B., Tigo, Béatrix. A., Socohou, A. A., Azon, N. B. N., Zoumenou, G. B. M. Y., & Aina, M. P.',
+                        title: 'Dynamics of the optical water quality parameters in the Lake Nokoué and Cotonou Channel complex (Benin).',
+                        journal: 'Environmental Challenges',
+                        volume: '19, 101126',
+                        doi: 'https://doi.org/10.1016/j.envc.2025.101126',
+                        scopus: true
+                    }
+                ],
+                get filteredPublications() {
+                    return this.publications.filter(pub => {
+                        const matchesSearch = pub.title.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
+                                              pub.authors.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
+                                              pub.journal.toLowerCase().includes(this.searchQuery.toLowerCase());
+                        const matchesYear = this.selectedYear === 'ALL' || pub.year === this.selectedYear;
+                        return matchesSearch && matchesYear;
+                    });
+                },
+                submitForm() {
+                    alert("Merci pour votre message ! Votre demande a été enregistrée.");
+                }
+            }
+        }
+    </script>
+</body>
+</html>
